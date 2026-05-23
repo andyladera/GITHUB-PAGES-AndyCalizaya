@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Curiosidades Felinas | El mundo secreto de los gatos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-contenido">
+            <div class="hero-texto">
+                <span class="etiqueta-miau"><i class="fas fa-paw"></i> Datos gatunos</span>
+                <h1>Curiosidades de los Gatos<br> que te dejarán <span class="text-destacado">asombrado</span></h1>
+                <p>Desde su misteriosa personalidad hasta habilidades sorprendentes. Descubre el universo secreto de los mininos.</p>
+                <div class="hero-botones">
+                    <button id="btnRandomCuriosidad" class="btn-primario"><i class="fas fa-cat"></i> Curiosidad aleatoria</button>
+                    <a href="#curiosidades-grid" class="btn-secundario">Explorar todas <i class="fas fa-arrow-down"></i></a>
+                    <a href="galeria.html" class="btn-galeria"><i class="fas fa-images"></i> Ver galería de fotos</a>
+                </div>
+            </div>
+            <div class="hero-imagen">
+                <img src="https://images.pexels.com/photos/2071873/pexels-photo-2071873.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gato curioso" class="img-gato-hero">
+            </div>
+        </div>
+        <div class="wave-separador">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <section id="curiosidades-grid" class="seccion-curiosidades">
+            <div class="container">
+                <div class="encabezado-seccion">
+                    <h2><i class="fas fa-lightbulb"></i> Datos fascinantes</h2>
+                    <p>Los felinos domésticos guardan secretos milenarios, cada uno más increíble que el anterior.</p>
+                </div>
+                <div class="grid-cards" id="cardsContainer"></div>
+            </div>
+        </section>
+
+        <section class="seccion-dato-dia">
+            <div class="container dato-dia-inner">
+                <div class="dato-icono">
+                    <i class="fas fa-star-of-life"></i>
+                </div>
+                <div class="dato-contenido">
+                    <span class="badge-dia"><i class="fas fa-clock"></i> ¿Sabías que...?</span>
+                    <h3 id="datoAleatorioTexto">Los gatos pasan aproximadamente el 70% de sus vidas durmiendo.</h3>
+                    <button id="refreshDatoBtn" class="btn-dato-nuevo"><i class="fas fa-sync-alt"></i> Nuevo dato curioso</button>
+                </div>
+                <div class="dato-huella">
+                    <i class="fas fa-paw"></i><i class="fas fa-paw"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-trivia">
+            <div class="container trivia-wrapper">
+                <div class="trivia-texto">
+                    <h3><i class="fas fa-question-circle"></i> Mini Trivia Felina</h3>
+                    <p>Pon a prueba tu conocimiento gatuno. ¿Cuál de estas afirmaciones es verdadera?</p>
+                    <div id="preguntaTrivia" class="pregunta-trivia">Cargando pregunta...</div>
+                    <div class="opciones-trivia" id="opcionesTrivia"></div>
+                    <div id="feedbackTrivia" class="feedback-trivia"></div>
+                </div>
+                <div class="trivia-imagen">
+                    <img src="https://images.pexels.com/photos/617278/pexels-photo-617278.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gato pensativo">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-logo">
+                <i class="fas fa-cat"></i> <span>CuriosiGatos</span>
+            </div>
+            <p>© 2025 — El ronroneo del conocimiento. Datos verificados con ❤️ para amantes de los mininos.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+</body>
+</html>

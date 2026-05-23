@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Gatos | CuriosiGatos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .galeria-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .galeria-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .galeria-header h1 {
+            font-size: 2.8rem;
+            color: #2d3e2a;
+            margin-bottom: 15px;
+        }
+        .galeria-header p {
+            color: #6b7c66;
+            font-size: 1.1rem;
+        }
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-primario);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        .btn-volver:hover {
+            background: var(--color-secundario);
+            transform: translateX(-5px);
+        }
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .tarjeta-gato {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .tarjeta-gato:hover {
+            transform: translateY(-8px);
+        }
+        .tarjeta-gato img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .info-gato {
+            padding: 20px;
+        }
+        .info-gato h3 {
+            color: #e67e22;
+            margin-bottom: 8px;
+        }
+        .info-gato p {
+            color: #5f725b;
+            line-height: 1.5;
+        }
+        .badge-raza {
+            display: inline-block;
+            background: #f0e2cf;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: #b85c00;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+        }
+        .modal-caption {
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        .close-modal:hover {
+            color: #e67e22;
+        }
+        @media (max-width: 768px) {
+            .grid-galeria {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body style="background: #fef9f0;">
+
+    <div class="galeria-container">
+        <a href="index.html" class="btn-volver">
+            <i class="fas fa-arrow-left"></i> Volver al inicio
+        </a>
+
+        <div class="galeria-header">
+            <h1><i class="fas fa-camera-retro"></i> Galería Felina</h1>
+            <p>Las razas más adorables y sus curiosidades en imágenes ✨</p>
+        </div>
+
+        <div class="grid-galeria" id="galeriaGrid"></div>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <script>
+        const galeriaGatos = [
+            {
+                img: "https://images.pexels.com/photos/104827/cat-pet-animal-domestic-104827.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Siamés",
+                descripcion: "Inteligente, vocal y extremadamente leal.",
+                curiosidad: "Los siameses cambian de color según la temperatura."
+            },
+            {
+                img: "https://images.pexels.com/photos/2071873/pexels-photo-2071873.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Persa",
+                descripcion: "Elegante, tranquilo y de pelo largo.",
+                curiosidad: "Tienen una de las caras más planas del mundo felino."
+            },
+            {
+                img: "https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Maine Coon",
+                descripcion: "Gigante gentil, peludo y muy juguetón.",
+                curiosidad: "¡Pueden pesar hasta 11 kilos!"
+            },
+            {
+                img: "https://images.pexels.com/photos/127028/pexels-photo-127028.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Bengalí",
+                descripcion: "Parece un pequeño leopardo, lleno de energía.",
+                curiosidad: "Su pelaje manchado es único y brillante."
+            },
+            {
+                img: "https://images.pexels.com/photos/257532/pexels-photo-257532.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Esfinge",
+                descripcion: "Sin pelo pero con gran personalidad.",
+                curiosidad: "Son muy calientes al tacto."
+            },
+            {
+                img: "https://images.pexels.com/photos/1056251/pexels-photo-1056251.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Atigrado",
+                descripcion: "El clásico gato callejero, resistente.",
+                curiosidad: "La 'M' en su frente es legendaria."
+            },
+            {
+                img: "https://images.pexels.com/photos/923360/pexels-photo-923360.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Ragdoll",
+                descripcion: "Se relajan completamente al alzarlos.",
+                curiosidad: "Son de los gatos más dóciles."
+            },
+            {
+                img: "https://images.pexels.com/photos/208984/pexels-photo-208984.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Europeo Común",
+                descripcion: "Cazador nato, independiente.",
+                curiosidad: "Viven hasta 20 años."
+            },
+            {
+                img: "https://images.pexels.com/photos/1741205/pexels-photo-1741205.jpeg?auto=compress&cs=tinysrgb&w=600",
+                raza: "Naranja",
+                descripcion: "Alegres, juguetones y muy glotones.",
+                curiosidad: "El 80% de los gatos naranjas son machos."
+            }
+        ];
+
+        function renderGaleria() {
+            const grid = document.getElementById('galeriaGrid');
+            let html = '';
+            galeriaGatos.forEach((gato, index) => {
+                html += `
+                    <div class="tarjeta-gato" data-index="${index}">
+                        <img src="${gato.img}" alt="${gato.raza}" loading="lazy" onerror="this.src='https://images.pexels.com/photos/617278/pexels-photo-617278.jpeg?auto=compress&cs=tinysrgb&w=600'">
+                        <div class="info-gato">
+                            <h3><i class="fas fa-cat"></i> ${gato.raza}</h3>
+                            <p>${gato.descripcion}</p>
+                            <span class="badge-raza"><i class="fas fa-lightbulb"></i> ${gato.curiosidad}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+
+            document.querySelectorAll('.tarjeta-gato').forEach(card => {
+                card.addEventListener('click', function() {
+                    const idx = this.getAttribute('data-index');
+                    const gato = galeriaGatos[idx];
+                    abrirModal(gato.img, `${gato.raza} - ${gato.curiosidad}`);
+                });
+            });
+        }
+
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const closeModal = document.querySelector('.close-modal');
+
+        function abrirModal(imgSrc, captionText) {
+            modal.style.display = 'flex';
+            modalImg.src = imgSrc;
+            modalCaption.textContent = captionText;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        closeModal.onclick = cerrarModal;
+        modal.onclick = function(e) {
+            if (e.target === modal) cerrarModal();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') cerrarModal();
+        });
+
+        renderGaleria();
+    </script>
+</body>
+</html>
